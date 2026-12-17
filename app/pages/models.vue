@@ -11,9 +11,9 @@ interface SortOption {
 }
 
 const sortOptions: SortOption[] = [
-	{ label: 'Name', value: 'name', icon: 'i-lucide-sort-asc' },
-	{ label: 'Size', value: 'size', icon: 'i-lucide-database' },
-	{ label: 'Last Modified', value: 'modified', icon: 'i-lucide-clock' },
+	{ label: 'Nombre', value: 'name', icon: 'i-lucide-sort-asc' },
+	{ label: 'Tamaño', value: 'size', icon: 'i-lucide-database' },
+	{ label: 'Última modificación', value: 'modified', icon: 'i-lucide-clock' },
 ];
 
 const selectedSort = ref<SortOption>(sortOptions[2]); // Default to 'Last Modified'
@@ -52,7 +52,7 @@ const filteredModels = computed(() => {
 
 const searchPlaceholder = computed(() => {
 	const count = filteredModels.value.length;
-	return `Search ${count} model${count !== 1 ? 's' : ''}...`;
+	return `Buscar entre ${count} modelo${count !== 1 ? 's' : ''}...`;
 });
 
 onMounted(async () => {
@@ -90,7 +90,7 @@ onMounted(async () => {
 			<div
 				v-if="ollama.isLoading.value"
 				class="text-[var(--ui-text-dimmed)]">
-				Loading models...
+				Cargando modelos…
 			</div>
 			<div
 				v-else-if="ollama.error.value"
@@ -117,7 +117,7 @@ onMounted(async () => {
 				<p
 					v-else
 					class="text-[var(--ui-text-muted)]">
-					No models available
+					No hay modelos disponibles
 				</p>
 			</div>
 		</template>

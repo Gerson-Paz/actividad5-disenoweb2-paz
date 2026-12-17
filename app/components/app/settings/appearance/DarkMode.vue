@@ -32,15 +32,15 @@
       radiusClasses,
     ]">
     <div>
-      <h3 class="font-medium">Dark Mode</h3>
+      <h3 class="font-medium">Modo oscuro</h3>
       <p class="text-sm text-[var(--ui-text-muted)]">
-        Toggle between light and dark theme
+        Alterna entre el tema claro y el oscuro
       </p>
     </div>
     <div class="flex items-center gap-4">
       <div class="flex items-center gap-2">
         <UTooltip
-          text="Follow system"
+          text="Usar el tema del sistema"
           :content="tooltipContent"
           :ui="tooltipUI">
           <UCheckbox

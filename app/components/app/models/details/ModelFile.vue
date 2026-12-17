@@ -7,7 +7,7 @@ const props = defineProps<{
 	modelName?: string;
 }>();
 
-const client = new Ollama({
+const getClient = () => new Ollama({
 	host: `http://${useSettingsStore().ollamaHost}:${useSettingsStore().ollamaPort}`,
 });
 
@@ -26,9 +26,9 @@ const copyToClipboard = async () => {
 
 			// Add toast notification
 			toast.add({
-				title: 'Copied to clipboard',
-				description: 'Modelfile content has been copied',
-				icon: 'i-heroicons-clipboard-document-check',
+				title: 'Copiado al portapapeles',
+				description: 'Se copió el contenido del Modelfile',
+				icon: 'i-lucide-clipboard-check',
 				color: 'primary',
 			});
 
@@ -40,9 +40,9 @@ const copyToClipboard = async () => {
 
 			// Add error toast
 			toast.add({
-				title: 'Copy failed',
-				description: 'Failed to copy modelfile content',
-				icon: 'i-heroicons-exclamation-triangle',
+				title: 'Error al copiar',
+				description: 'No se pudo copiar el contenido del Modelfile',
+				icon: 'i-lucide-triangle-alert',
 				color: 'error',
 			});
 		}
@@ -53,7 +53,7 @@ async function fetchModelDetails(name?: string) {
 	const modelName = name || props.modelName;
 
 	if (!modelName) {
-		error.value = 'Model name is required';
+		error.value = 'Se necesita el nombre del modelo';
 		isLoading.value = false;
 		return;
 	}
@@ -62,10 +62,10 @@ async function fetchModelDetails(name?: string) {
 	error.value = null;
 
 	try {
-		const response = await client.show({ model: modelName });
+		const response = await getClient().show({ model: modelName });
 
 		if (!response) {
-			throw new Error('No model details returned from API');
+			throw new Error('La API no devolvió los detalles del modelo');
 		}
 
 		modelDetails.value = {
@@ -83,7 +83,7 @@ async function fetchModelDetails(name?: string) {
 		};
 	} catch (err) {
 		console.error('Error fetching model details:', err);
-		error.value = err instanceof Error ? err.message : 'Failed to fetch model details';
+		error.value = `No se pudieron obtener los detalles del modelo ${modelName}.`;
 	} finally {
 		isLoading.value = false;
 	}
@@ -116,7 +116,7 @@ watch(
 				:title="error"
 				color="error"
 				variant="soft"
-				icon="i-heroicons-exclamation-triangle" />
+				icon="i-lucide-triangle-alert" />
 		</div>
 
 		<div
@@ -133,7 +133,7 @@ watch(
 				color="primary"
 				variant="solid"
 				square
-				:icon="isCopied ? 'i-heroicons-check' : 'i-heroicons-clipboard'"
+				:icon="isCopied ? 'i-lucide-check' : 'i-lucide-clipboard'"
 				class="absolute bottom-2 right-3 z-10 rounded-full opacity-80"
 				@click="copyToClipboard" />
 		</div>

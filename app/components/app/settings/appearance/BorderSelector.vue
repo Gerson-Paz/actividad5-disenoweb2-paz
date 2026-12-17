@@ -23,8 +23,8 @@ const tooltipUI = {
 			radiusClasses,
 		]">
 		<div>
-			<h3 class="font-medium">Border</h3>
-			<p class="text-sm text-[var(--ui-text-muted)]">Choose your preferred border radius</p>
+			<h3 class="font-medium">Bordes</h3>
+			<p class="text-sm text-[var(--ui-text-muted)]">Elige el radio de las esquinas</p>
 		</div>
 		<URadioGroup
 			:model-value="settingsStore.currentRadius"

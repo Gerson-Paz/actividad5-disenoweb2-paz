@@ -40,8 +40,8 @@ const revertChanges = () => {
 			radiusClasses,
 		]">
 		<div>
-			<h3 class="font-medium">Ollama Host</h3>
-			<p class="text-sm text-[var(--ui-text-muted)]">Set your Ollama host URL (default: 127.0.0.1)</p>
+			<h3 class="font-medium">Servidor de Ollama</h3>
+			<p class="text-sm text-[var(--ui-text-muted)]">En la red local se usa por defecto el mismo servidor que aloja este sitio.</p>
 		</div>
 		<div class="flex items-center gap-2">
 			<UInput
@@ -49,19 +49,19 @@ const revertChanges = () => {
 					base: 'w-full sm:w-64',
 				}"
 				:model-value="currentHost"
-				placeholder="127.0.0.1"
+				placeholder="IP del servidor"
 				@update:model-value="updateHost" />
 			<UButton
 				color="neutral"
 				variant="ghost"
-				icon="i-heroicons-arrow-path"
+				icon="i-lucide-refresh-cw"
 				size="sm"
 				:disabled="!isDirty"
 				@click="revertChanges" />
 			<UButton
 				color="primary"
 				variant="solid"
-				icon="i-heroicons-check"
+				icon="i-lucide-check"
 				size="sm"
 				:disabled="!isDirty"
 				@click="applyChanges" />

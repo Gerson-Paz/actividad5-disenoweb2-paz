@@ -30,7 +30,7 @@
       blue: "#3B82F6",
       green: "#22C55E",
       yellow: "#EAB308",
-      purple: "#9333EA",
+      purple: "#773BCD",
       pink: "#EC4899",
       indigo: "#6366F1",
     };
@@ -47,11 +47,7 @@
     customColor.value = currentPrimary.value;
   }
 
-  watch(customColor, (newColor) => {
-    if (newColor) {
-      settingsStore.setCustomPrimaryColor(newColor);
-    }
-  });
+
 </script>
 
 <template>
@@ -61,9 +57,9 @@
       radiusClasses,
     ]">
     <div>
-      <h3 class="font-medium">Primary</h3>
+      <h3 class="font-medium">Color principal</h3>
       <p class="text-sm text-[var(--ui-text-muted)]">
-        Choose your preferred primary color
+        Elige el color principal
       </p>
     </div>
     <div class="flex flex-wrap gap-4">
@@ -71,13 +67,13 @@
         orientation="horizontal"
         :model-value="settingsStore.currentTheme"
         :items="[
-          { value: 'blue', class: 'bg-blue-500' },
-          { value: 'green', class: 'bg-green-500' },
-          { value: 'red', class: 'bg-red-500' },
-          { value: 'yellow', class: 'bg-yellow-500' },
-          { value: 'purple', class: 'bg-purple-500' },
-          { value: 'pink', class: 'bg-pink-500' },
-          { value: 'indigo', class: 'bg-indigo-500' },
+          { value: 'blue', label: 'Azul', class: 'bg-blue-500' },
+          { value: 'green', label: 'Verde', class: 'bg-green-500' },
+          { value: 'red', label: 'Rojo', class: 'bg-red-500' },
+          { value: 'yellow', label: 'Amarillo', class: 'bg-yellow-500' },
+          { value: 'purple', label: 'Morado', class: 'bg-purple-500' },
+          { value: 'pink', label: 'Rosa', class: 'bg-pink-500' },
+          { value: 'indigo', label: 'Índigo', class: 'bg-indigo-500' },
         ]"
         :ui="{
           wrapper: 'inline-flex',
@@ -102,7 +98,7 @@
         ">
         <template #label="{ item, modelValue }">
           <UTooltip
-            :text="item.value"
+            :text="item.label"
             :content="tooltipContent"
             :ui="tooltipUI">
             <div
@@ -120,10 +116,10 @@
       <!-- Custom Color Picker -->
       <UPopover>
         <UTooltip
-          :text="'Custom'"
+          :text="'Personalizado'"
           :content="tooltipContent"
           :ui="tooltipUI">
-          <div
+          <button aria-label="Color personalizado"
             class="w-6 h-6 rounded-full transition-all duration-200 ring-2 ring-offset-2 dark:ring-offset-gray-900 hover:scale-110 cursor-pointer"
             :class="[
               isCustomSelected ?
@@ -139,7 +135,8 @@
 
         <template #content>
           <UColorPicker
-            v-model="customColor"
+            :model-value="customColor"
+            @update:model-value="value => { if (value) { customColor = value; settingsStore.setCustomPrimaryColor(value); } }"
             format="hex"
             class="p-2" />
         </template>

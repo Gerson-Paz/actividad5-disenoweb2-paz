@@ -23,19 +23,19 @@
       radiusClasses,
     ]">
     <div>
-      <h3 class="font-medium">Neutral</h3>
+      <h3 class="font-medium">Color neutro</h3>
       <p class="text-sm text-[var(--ui-text-muted)]">
-        Choose your preferred neutral color
+        Elige el color neutro
       </p>
     </div>
     <URadioGroup
       :model-value="settingsStore.currentNeutral"
       :items="[
-        { value: 'slate', class: 'bg-slate-500' },
-        { value: 'gray', class: 'bg-gray-500' },
-        { value: 'zinc', class: 'bg-zinc-500' },
-        { value: 'neutral', class: 'bg-neutral-500' },
-        { value: 'stone', class: 'bg-stone-500' },
+        { value: 'slate', label: 'Pizarra', class: 'bg-slate-500' },
+        { value: 'gray', label: 'Gris', class: 'bg-gray-500' },
+        { value: 'zinc', label: 'Zinc', class: 'bg-zinc-500' },
+        { value: 'neutral', label: 'Neutro', class: 'bg-neutral-500' },
+        { value: 'stone', label: 'Piedra', class: 'bg-stone-500' },
       ]"
       :ui="{
         wrapper: 'inline-flex flex-wrap gap-4',
@@ -54,7 +54,7 @@
       ">
       <template #label="{ item, modelValue }">
         <UTooltip
-          :text="item.value"
+          :text="item.label"
           :content="tooltipContent"
           :ui="tooltipUI">
           <div

@@ -6,10 +6,10 @@ const emit = defineEmits<{
 
 <template>
 	<BaseConfirmationModal
-		title="Reset Settings?"
-		description="This will reset all settings to their default values. This action cannot be undone."
-		confirm-text="RESET"
-		confirm-icon="i-heroicons-arrow-path"
+		title="¿Restablecer la configuración?"
+		description="Todos los ajustes volverán a sus valores predeterminados. Esta acción es irreversible."
+		confirm-text="RESTABLECER"
+		confirm-icon="i-lucide-refresh-cw"
 		confirm-color="error"
 		@confirm="emit('confirm')"
 		@cancel="emit('cancel')" />

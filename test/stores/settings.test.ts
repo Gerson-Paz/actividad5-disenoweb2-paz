@@ -27,11 +27,29 @@ describe('settings store', () => {
 			const store = useSettingsStore();
 			expect(store.sidebarOpen).toBe(true);
 			expect(store.isDarkMode).toBe(true);
-			expect(store.currentTheme).toBe('green');
+			expect(store.currentTheme).toBe('purple');
 			expect(store.currentNeutral).toBe('neutral');
 			expect(store.currentRadius).toBe('md');
 			expect(store.ollamaHost).toBe('127.0.0.1');
 			expect(store.ollamaPort).toBe(11434);
+		});
+	});
+
+	describe('LAN connection', () => {
+		it('uses the website host for a new visitor on the network', () => {
+			const previousUrl = window.location.href;
+			try {
+				window.happyDOM.setURL('http://172.25.4.238:8080/');
+				const store = useSettingsStore();
+				expect(store.ollamaHost).toBe('172.25.4.238');
+				store.setOllamaHost('127.0.0.1');
+				expect(store.ollamaHost).toBe('172.25.4.238');
+				store.setOllamaHost('192.168.1.20');
+				expect(store.ollamaHost).toBe('192.168.1.20');
+			} finally {
+				localStorage.clear();
+				window.happyDOM.setURL(previousUrl);
+			}
 		});
 	});
 
@@ -123,4 +141,34 @@ describe('settings store', () => {
 			expect(store.isDarkMode).toBe(false);
 		});
 	});
+});
+
+it('restaura la personalización guardada y restablece los valores iniciales', async () => {
+  const { nextTick } = await import('vue');
+  localStorage.clear();
+  setActivePinia(createPinia());
+  const store = useSettingsStore();
+  store.setFollowSystem(false);
+  store.setColorMode('light');
+  store.setRadius('none');
+  store.setMaxWidth('6xl');
+  store.setNeutral('stone');
+  store.setCustomPrimaryColor('#335577');
+  await nextTick();
+  store.$dispose();
+  setActivePinia(createPinia());
+  const recovered = useSettingsStore();
+  expect(recovered.followSystem).toBe(false);
+  expect(recovered.isDarkMode).toBe(false);
+  expect(recovered.currentRadius).toBe('none');
+  expect(recovered.currentMaxWidth).toBe('6xl');
+  expect(recovered.currentNeutral).toBe('stone');
+  expect(recovered.customPrimaryColor).toBe('#335577');
+  expect(document.documentElement.style.getPropertyValue('--ui-color-primary-500')).toBe('#335577');
+  recovered.resetSettings();
+  expect(recovered.currentTheme).toBe('purple');
+  expect(recovered.followSystem).toBe(true);
+  expect(recovered.currentMaxWidth).toBe('4xl');
+  expect(recovered.currentRadius).toBe('md');
+  expect(document.documentElement.style.getPropertyValue('--ui-color-primary-500')).toBe('');
 });

@@ -19,7 +19,7 @@ const props = defineProps<{
 const parameters: Parameter[] = [
 	{
 		name: 'mirostat',
-		description: 'Enable Mirostat sampling for controlling perplexity (0 = disabled, 1 = Mirostat, 2 = Mirostat 2.0)',
+		description: 'Activa el muestreo Mirostat para controlar la perplejidad (0 = desactivado, 1 = Mirostat, 2 = Mirostat 2.0)',
 		type: 'int',
 		default: 0,
 		example: 'mirostat 0',
@@ -27,90 +27,90 @@ const parameters: Parameter[] = [
 	{
 		name: 'mirostat_eta',
 		description:
-			'Influences how quickly the algorithm responds to feedback from the generated text. Lower = slower adjustments',
+			'Controla la rapidez con que el algoritmo se ajusta al texto generado. Un valor menor produce ajustes más lentos.',
 		type: 'float',
 		default: 0.1,
 		example: 'mirostat_eta 0.1',
 	},
 	{
 		name: 'mirostat_tau',
-		description: 'Controls the balance between coherence and diversity of the output. Lower = more focused',
+		description: 'Equilibra la coherencia y la diversidad del texto. Un valor menor genera respuestas más centradas.',
 		type: 'float',
 		default: 5.0,
 		example: 'mirostat_tau 5.0',
 	},
 	{
 		name: 'num_ctx',
-		description: 'Sets the size of the context window used to generate the next token',
+		description: 'Define el tamaño de la ventana de contexto para generar el siguiente token.',
 		type: 'int',
 		default: 2048,
 		example: 'num_ctx 4096',
 	},
 	{
 		name: 'repeat_last_n',
-		description: 'Sets how far back for the model to look back to prevent repetition (0 = disabled, -1 = num_ctx)',
+		description: 'Indica cuántos tokens anteriores se revisan para evitar repeticiones (0 = desactivado, -1 = num_ctx).',
 		type: 'int',
 		default: 64,
 		example: 'repeat_last_n 64',
 	},
 	{
 		name: 'repeat_penalty',
-		description: 'Sets how strongly to penalize repetitions. Higher = stronger penalty',
+		description: 'Controla cuánto se penalizan las repeticiones. Un valor mayor aumenta la penalización.',
 		type: 'float',
 		default: 1.1,
 		example: 'repeat_penalty 1.1',
 	},
 	{
 		name: 'temperature',
-		description: 'The temperature of the model. Higher = more creative',
+		description: 'Controla la temperatura del modelo. Un valor mayor genera respuestas más creativas.',
 		type: 'float',
 		default: 0.8,
 		example: 'temperature 0.7',
 	},
 	{
 		name: 'seed',
-		description: 'Sets the random number seed to use for generation',
+		description: 'Define la semilla aleatoria que se usa para generar texto.',
 		type: 'int',
 		default: 0,
 		example: 'seed 42',
 	},
 	{
 		name: 'stop',
-		description: 'Sets the stop sequences to use. Multiple stop patterns may be set',
+		description: 'Define las secuencias que detienen la generación. Puedes indicar varias.',
 		type: 'string',
-		example: 'stop "AI assistant:"',
+		example: 'stop "Asistente de IA:"',
 	},
 	{
 		name: 'tfs_z',
-		description: 'Tail free sampling to reduce impact of less probable tokens. Higher = reduce more',
+		description: 'Aplica el muestreo de cola libre. Un valor mayor reduce más la influencia de los tokens menos probables.',
 		type: 'float',
 		default: 1,
 		example: 'tfs_z 1',
 	},
 	{
 		name: 'num_predict',
-		description: 'Maximum number of tokens to predict (-1 = infinite)',
+		description: 'Número máximo de tokens que se pueden generar (-1 = sin límite).',
 		type: 'int',
 		default: -1,
 		example: 'num_predict 42',
 	},
 	{
 		name: 'top_k',
-		description: 'Reduces probability of generating nonsense. Higher = more diverse',
+		description: 'Reduce la probabilidad de generar texto sin sentido. Un valor mayor aporta más variedad.',
 		type: 'int',
 		default: 40,
 		example: 'top_k 40',
 	},
 	{
 		name: 'top_p',
-		description: 'Works with top-k. Higher = more diverse text',
+		description: 'Funciona junto con top_k. Un valor mayor genera texto más variado.',
 		type: 'float',
 		default: 0.9,
 		example: 'top_p 0.9',
 	},
 	{
 		name: 'min_p',
-		description: 'Alternative to top_p for quality and variety balance',
+		description: 'Alternativa a top_p para equilibrar calidad y variedad.',
 		type: 'float',
 		default: 0.0,
 		example: 'min_p 0.05',
@@ -120,37 +120,37 @@ const parameters: Parameter[] = [
 const baseInstructions: ModelfileInstruction[] = [
 	{
 		name: 'FROM',
-		description: 'Base model to use',
+		description: 'Modelo base que se utilizará',
 	},
 	{
 		name: 'PARAMETER',
-		description: 'Set a parameter for model configuration',
+		description: 'Configura un parámetro del modelo',
 	},
 	{
 		name: 'SYSTEM',
-		description: 'Set the system message for the model',
+		description: 'Establece el mensaje de sistema del modelo',
 	},
 	{
 		name: 'TEMPLATE',
-		description: 'Define prompt template format',
+		description: 'Define el formato de la plantilla de entrada',
 	},
 	{
 		name: 'ADAPTER',
-		description: 'Use LoRA adapter weights',
+		description: 'Usa los pesos del adaptador LoRA',
 	},
 	{
 		name: 'LICENSE',
-		description: 'Specify the model license',
+		description: 'Especifica la licencia del modelo',
 	},
 	{
 		name: 'MESSAGE',
-		description: 'Define a message for the model',
+		description: 'Define un mensaje para el modelo',
 	},
 ];
 
 const messageRoles = [
-	{ name: 'user', description: 'Example message of what the user could have asked' },
-	{ name: 'assistant', description: 'Example message of how the model should respond' },
+	{ name: 'user', description: 'Ejemplo de una pregunta del usuario' },
+	{ name: 'assistant', description: 'Ejemplo de cómo debería responder el modelo' },
 ];
 
 const multilineInstructions = ['SYSTEM', 'TEMPLATE', 'LICENSE', 'MESSAGE'];
@@ -226,7 +226,7 @@ watch(selectedParameter, (newVal) => {
 			value-key="name"
 			label-key="name"
 			class="w-[120px]"
-			placeholder="Select an instruction"
+			placeholder="Selecciona una instrucción"
 			color="primary"
 			:disabled="isFirstLine"
 			size="lg">
@@ -245,7 +245,7 @@ watch(selectedParameter, (newVal) => {
 			value-key="name"
 			label-key="name"
 			class="w-[120px]"
-			placeholder="Role"
+			placeholder="Rol"
 			color="primary"
 			size="lg">
 			<template #item="{ item }">
@@ -263,7 +263,7 @@ watch(selectedParameter, (newVal) => {
 			value-key="name"
 			label-key="name"
 			class="w-[120px]"
-			placeholder="Select parameter"
+			placeholder="Selecciona un parámetro"
 			color="primary"
 			size="lg">
 			<template #item="{ item }">
@@ -286,11 +286,11 @@ watch(selectedParameter, (newVal) => {
 			:placeholder="
 				selectedInstruction
 					? isMessage
-						? `Enter ${selectedRole} message (without quotes)...`
+						? `Escribe el mensaje de ${selectedRole} (sin comillas)…`
 						: tripleQuoteInstructions.includes(selectedInstruction)
-							? `Enter ${selectedInstruction.toLowerCase()} value (without quotes)...`
-							: `Enter ${selectedInstruction.toLowerCase()} value...`
-					: 'Select an instruction first'
+							? `Escribe el valor de ${selectedInstruction.toLowerCase()} (sin comillas)…`
+							: `Escribe el valor de ${selectedInstruction.toLowerCase()}…`
+					: 'Primero selecciona una instrucción'
 			"
 			:disabled="!selectedInstruction || (isMessage && !selectedRole)" />
 
@@ -314,10 +314,10 @@ watch(selectedParameter, (newVal) => {
 				selectedInstruction
 					? isParameter
 						? selectedParameter
-							? `Enter value (default: ${selectedParameterDetails?.default})`
-							: 'Select a parameter first'
-						: `Enter ${selectedInstruction.toLowerCase()} value...`
-					: 'Select an instruction first'
+							? `Escribe un valor (predeterminado: ${selectedParameterDetails?.default ?? 'ninguno'})`
+							: 'Primero selecciona un parámetro'
+						: `Escribe el valor de ${selectedInstruction.toLowerCase()}…`
+					: 'Primero selecciona una instrucción'
 			"
 			:disabled="!selectedInstruction || (isParameter && !selectedParameter)" />
 

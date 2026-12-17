@@ -43,9 +43,9 @@ describe('useModelActions', () => {
 
 			expect(mockCopyModel).toHaveBeenCalledWith('source', 'destination');
 			expect(mockToastAdd).toHaveBeenCalledWith({
-				title: 'Model copied',
-				description: 'Successfully copied source to destination',
-				icon: 'i-heroicons-check-circle',
+				title: 'Modelo copiado',
+				description: 'Se copió source a destination',
+				icon: 'i-lucide-circle-check',
 				color: 'primary',
 			});
 		});
@@ -58,7 +58,7 @@ describe('useModelActions', () => {
 			expect(mockToastAdd).toHaveBeenCalledWith({
 				title: 'Error',
 				description: 'Copy failed',
-				icon: 'i-heroicons-exclamation-triangle',
+				icon: 'i-lucide-triangle-alert',
 				color: 'error',
 			});
 		});
@@ -77,9 +77,9 @@ describe('useModelActions', () => {
 
 			expect(mockDeleteModel).toHaveBeenCalledWith('model1');
 			expect(mockToastAdd).toHaveBeenCalledWith({
-				title: 'Model deleted',
-				description: 'Successfully deleted model1',
-				icon: 'i-heroicons-check-circle',
+				title: 'Modelo eliminado',
+				description: 'Se eliminó model1',
+				icon: 'i-lucide-circle-check',
 				color: 'primary',
 			});
 		});
@@ -92,7 +92,7 @@ describe('useModelActions', () => {
 			expect(mockToastAdd).toHaveBeenCalledWith({
 				title: 'Error',
 				description: 'Delete failed',
-				icon: 'i-heroicons-exclamation-triangle',
+				icon: 'i-lucide-triangle-alert',
 				color: 'error',
 			});
 		});
@@ -112,9 +112,9 @@ describe('useModelActions', () => {
 			expect(mockCopyModel).toHaveBeenCalledWith('oldName', 'newName');
 			expect(mockDeleteModel).toHaveBeenCalledWith('oldName');
 			expect(mockToastAdd).toHaveBeenCalledWith({
-				title: 'Model renamed',
-				description: 'Successfully renamed oldName to newName',
-				icon: 'i-heroicons-check-circle',
+				title: 'Nombre del modelo actualizado',
+				description: 'Se cambió el nombre de oldName a newName',
+				icon: 'i-lucide-circle-check',
 				color: 'primary',
 			});
 		});
@@ -127,7 +127,7 @@ describe('useModelActions', () => {
 			expect(mockToastAdd).toHaveBeenCalledWith({
 				title: 'Error',
 				description: 'Copy failed',
-				icon: 'i-heroicons-exclamation-triangle',
+				icon: 'i-lucide-triangle-alert',
 				color: 'error',
 			});
 			expect(mockDeleteModel).not.toHaveBeenCalled();
@@ -144,7 +144,7 @@ describe('useModelActions', () => {
 			expect(mockToastAdd).toHaveBeenCalledWith({
 				title: 'Error',
 				description: 'Delete failed',
-				icon: 'i-heroicons-exclamation-triangle',
+				icon: 'i-lucide-triangle-alert',
 				color: 'error',
 			});
 		});

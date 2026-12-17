@@ -1,12 +1,14 @@
 export default defineAppConfig({
   ui: {
-    primary: 'primary',
-    secondary: 'secondary',
-    success: 'success',
-    info: 'info',
-    warning: 'warning',
-    error: 'error',
-    neutral: 'neutral',
+    colors: {
+      primary: 'purple',
+      secondary: 'gray',
+      success: 'green',
+      info: 'blue',
+      warning: 'yellow',
+      error: 'red',
+      neutral: 'neutral',
+    },
   },
   toaster: {
     position: 'top-center' as const,

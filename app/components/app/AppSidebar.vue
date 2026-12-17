@@ -53,7 +53,7 @@
   // Custom UI configuration for larger tooltips
   const tooltipUI = {
     content:
-      "flex items-center gap-1 bg-[var(--ui-bg)] text-[var(--ui-text-highlighted)] shadow-sm rounded-[var(--ui-radius)] ring ring-[var(--ui-border)] h-8 px-3 py-1 text-sm select-none data-[state=delayed-open]:animate-[scale-in_100ms_ease-out] data-[state=closed]:animate-[scale-out_100ms_ease-in]",
+      "flex items-center gap-1 bg-muted text-[var(--ui-text-highlighted)] shadow-sm rounded-[var(--ui-radius)] ring ring-[var(--ui-border)] h-8 px-3 py-1 text-sm select-none data-[state=delayed-open]:animate-[scale-in_100ms_ease-out] data-[state=closed]:animate-[scale-out_100ms_ease-in]",
     text: "truncate font-medium",
   } as const;
 </script>
@@ -61,57 +61,59 @@
 <template>
   <div
     :class="[
-      'h-screen flex flex-col gap-1 p-1 bg-[var(--ui-bg)] z-50 border-r border-[var(--ui-border)]',
+      'h-dvh flex flex-col gap-1 p-1 bg-muted z-50 border-r border-[var(--ui-border)]',
       'transition-[width] duration-300 drop-shadow-sm',
       sidebarWidth,
     ]">
     <UTooltip
-      :text="settingsStore.sidebarOpen ? '' : 'Toggle Sidebar'"
+      :text="settingsStore.sidebarOpen ? '' : 'Mostrar u ocultar la barra lateral'"
       :content="tooltipContent"
       :ui="tooltipUI">
       <UButton
         :class="['h-10 flex w-full justify-center', radiusClasses]"
-        @click="settingsStore.toggleSidebar">
+        aria-label="Mostrar u ocultar la barra lateral"
+        variant="ghost" @click="settingsStore.toggleSidebar">
         <UIcon
-          name="i-heroicons-bars-3"
+          name="i-lucide-menu"
           class="fixed left-4 w-6 h-6" />
         <Transition v-bind="fadeTransition">
-          <span v-if="showText">Sidebar</span>
+          <span v-if="showText">OllaMoMa</span>
         </Transition>
       </UButton>
     </UTooltip>
     <div
-      class="flex-1 flex flex-col gap-1 py-1 border-y border-[var(--ui-border-accented)]">
+      class="min-h-0 flex-1 flex flex-col gap-1 py-1 border-y border-[var(--ui-border-accented)]">
       <AppSidebarNav
         :show-tooltips="!isOpen"
         :show-labels="showLabels" />
+      <AppChatHistory v-if="showLabels" />
     </div>
     <div>
       <UTooltip
         v-if="!isOpen"
-        text="Settings"
+        text="Configuración"
         :content="tooltipContent"
         :ui="tooltipUI">
         <UButton
-          :to="'/settings'"
+          variant="ghost" aria-label="Configuración" :to="'/settings'"
           :class="['h-10 flex w-full justify-center', radiusClasses]">
           <UIcon
-            name="i-heroicons-cog-6-tooth"
+            name="i-lucide-settings"
             class="fixed left-4 w-6 h-6" />
           <Transition v-bind="fadeTransition">
-            <span v-if="showLabels">Settings</span>
+            <span v-if="showLabels">Configuración</span>
           </Transition>
         </UButton>
       </UTooltip>
       <UButton
         v-else
-        :to="'/settings'"
+        variant="ghost" aria-label="Configuración" :to="'/settings'"
         :class="['h-10 flex w-full justify-center', radiusClasses]">
         <UIcon
-          name="i-heroicons-cog-6-tooth"
+          name="i-lucide-settings"
           class="fixed left-4 w-6 h-6" />
         <Transition v-bind="fadeTransition">
-          <span v-if="showLabels">Settings</span>
+          <span v-if="showLabels">Configuración</span>
         </Transition>
       </UButton>
     </div>

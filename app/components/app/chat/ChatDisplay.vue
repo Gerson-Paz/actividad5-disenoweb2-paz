@@ -1,88 +1,150 @@
 <script setup lang="ts">
-  import type { ChatMessage } from "~/stores/chat";
-  import { parseThinking } from "~/composables/useThinkingParser";
-
-  interface Props {
-    messages: ChatMessage[];
+import type { ChatMessage } from "~/utils/conversations";
+import { parseThinking } from "~/composables/useThinkingParser";
+defineProps<{ messages: ChatMessage[]; busy: boolean; ready: boolean }>();
+defineEmits<{ edit: [id: string]; regenerate: [] }>();
+const { radiusClasses } = useUIUtils();
+const { copy } = useClipboard({ legacy: true });
+const feedback = ref("");
+async function copyText(text: string) {
+  try {
+    await copy(text);
+    feedback.value = "Respuesta copiada.";
+  } catch {
+    feedback.value = "El navegador no permitió copiar la respuesta.";
   }
-
-  defineProps<Props>();
-
-  const { radiusClasses } = useUIUtils();
-
-  const getRoleIcon = (role: ChatMessage["role"]) =>
-    role === "assistant" ? "i-heroicons-sparkles" : "i-heroicons-user";
-
-  const getMessageClasses = (role: ChatMessage["role"]) => ({
-    container: [
-      "gap-2",
-      "items-start",
-      role === "user" ? "sticky top-0 z-10 bg-[var(--ui-bg)] py-1.5" : "",
-      role === "user" ? "flex-row-reverse" : "flex-row",
-    ],
-    avatar: [
-      "mt-0.5",
-      role === "assistant" ? "sticky top-16 z-10" : "",
-
-      role === "user" ?
-        "bg-[var(--ui-bg-accented)]"
-      : "bg-transparent border border-[var(--ui-border)]",
-      radiusClasses,
-    ],
-    message: [
-      "max-w-[90%] py-3 px-3",
-      role === "user" ?
-        `${radiusClasses.value} rounded-tr-none`
-      : `${radiusClasses.value} rounded-tl-none`,
-      role === "user" ?
-        "bg-[var(--ui-bg-accented)] text-[var(--ui-text-highlighted)]"
-      : "bg-[var(--ui-bg-muted)] text-[var(--ui-text)]",
-    ],
-  });
-
-  // Parse thinking content from message
-  const getParsedMessage = (
-    message: ChatMessage
-  ): { thinking: string | null; content: string } => {
-    if (message.role !== "assistant") {
-      return { thinking: null, content: message.content };
-    }
-
-    // Priority: use structured thinking if available, otherwise parse from content
-    if (message.thinking) {
-      return { thinking: message.thinking, content: message.content };
-    }
-
-    const parsed = parseThinking(message.content);
-    return { thinking: parsed.thinking, content: parsed.cleanContent };
+}
+function parsed(m: ChatMessage) {
+  return m.role === "assistant" && !m.thinking
+    ? parseThinking(m.content)
+    : { thinking: m.thinking, cleanContent: m.content };
+}
+// Vue escapa tanto el texto normal como el contenido de las cercas de código.
+function blocks(text: string) {
+  return text
+    .split(/^`{3}[^\n]*\n?/gm)
+    .map((body, i) => ({ body, code: i % 2 === 1 }));
+}
+const voice = shallowRef<SpeechSynthesisVoice>();
+const speaking = ref("");
+const synth =
+  typeof window !== "undefined" ? window.speechSynthesis : undefined;
+function voices() {
+  const local = synth?.getVoices().filter((v) => v.localService) ?? [];
+  voice.value = local.find((v) => /^es/i.test(v.lang)) ?? local[0];
+}
+function stop() {
+  speaking.value = "";
+  synth?.cancel();
+}
+function read(m: ChatMessage) {
+  stop();
+  if (!voice.value || !synth) return;
+  const utterance = new SpeechSynthesisUtterance(parsed(m).cleanContent);
+  utterance.voice = voice.value;
+  utterance.lang = voice.value.lang;
+  speaking.value = m.id;
+  utterance.onend = utterance.onerror = () => {
+    if (speaking.value === m.id) speaking.value = "";
   };
+  synth.speak(utterance);
+}
+onMounted(() => {
+  voices();
+  synth?.addEventListener("voiceschanged", voices);
+});
+onBeforeUnmount(() => {
+  stop();
+  synth?.removeEventListener("voiceschanged", voices);
+});
 </script>
-
 <template>
-  <div class="flex flex-col px-1 pb-2">
+  <div class="flex flex-col gap-6 p-3 sm:p-6">
     <article
-      v-for="message in messages"
-      :key="message.id"
-      class="flex"
-      :class="getMessageClasses(message.role).container">
-      <UAvatar
-        class="!rounded-full shrink-0"
-        :icon="getRoleIcon(message.role)"
-        :ui="{
-          icon:
-            message.role === 'user' ?
-              'text-[var(--ui-text-highlighted)]'
-            : 'text-[var(--ui-text-muted)]',
-        }"
-        :class="getMessageClasses(message.role).avatar" />
-      <div :class="getMessageClasses(message.role).message">
-        <AppChatThinkingDisplay
-          v-if="
-            message.role === 'assistant' && getParsedMessage(message).thinking
-          "
-          :thinking="getParsedMessage(message).thinking!" />
-        <p class="px-1">{{ getParsedMessage(message).content }}</p>
-      </div>
+      v-for="m in messages"
+      :key="m.id"
+      class="min-w-0 max-w-full"
+      :class="
+        m.role === 'user'
+          ? ['self-end bg-elevated px-4 py-3 sm:max-w-[88%]', radiusClasses]
+          : 'self-stretch'
+      "
+    >
+      <header class="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+        <UIcon
+          :name="m.role === 'user' ? 'i-lucide-user' : 'i-lucide-sparkles'"
+        />
+        <strong class="text-highlighted">{{
+          m.role === "user" ? "Tú" : m.model || "Asistente"
+        }}</strong>
+        <time v-if="m.createdAt" :datetime="m.createdAt">{{
+          new Date(m.createdAt).toLocaleString("es", {
+            dateStyle: "short",
+            timeStyle: "short",
+          })
+        }}</time>
+      </header>
+      <AppChatThinkingDisplay
+        v-if="parsed(m).thinking"
+        :thinking="parsed(m).thinking!"
+      />
+      <template v-for="(b, i) in blocks(parsed(m).cleanContent)" :key="i">
+        <pre
+          v-if="b.code"
+          class="overflow-x-auto bg-muted p-3 text-sm"
+          :class="radiusClasses"
+        ><code>{{ b.body }}</code></pre>
+        <p v-else class="whitespace-pre-wrap break-words leading-relaxed">
+          {{ b.body }}
+        </p>
+      </template>
+      <p v-if="m.notice" role="status" class="text-sm text-muted">
+        {{ m.notice }}
+      </p>
+      <footer class="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+        <span v-if="m.seconds != null"
+          >{{ m.seconds.toFixed(2) }} s totales</span
+        >
+        <span v-if="m.tokens != null">{{ m.tokens }} tokens</span>
+        <span v-if="m.tokensPerSecond != null"
+          >{{ m.tokensPerSecond.toFixed(1) }} tokens/s</span
+        >
+        <UButton
+          v-if="m.role === 'user'"
+          variant="ghost"
+          size="xs"
+          :disabled="busy || !ready"
+          @click="$emit('edit', m.id)"
+          >Editar</UButton
+        >
+        <template v-else>
+          <UButton
+            v-if="m.content"
+            variant="ghost"
+            size="xs"
+            icon="i-lucide-copy"
+            @click="copyText(parsed(m).cleanContent)"
+            >Copiar</UButton
+          >
+          <UButton
+            v-if="voice && m.content"
+            variant="ghost"
+            size="xs"
+            @click="speaking === m.id ? stop() : read(m)"
+            >{{ speaking === m.id ? "Detener lectura" : "Leer" }}</UButton
+          >
+          <UButton
+            v-if="m === messages.at(-1)"
+            variant="ghost"
+            size="xs"
+            icon="i-lucide-rotate-ccw"
+            :disabled="busy || !ready"
+            @click="$emit('regenerate')"
+            >Regenerar</UButton
+          >
+        </template>
+      </footer>
     </article>
+    <small role="status">{{ feedback }}</small>
   </div>
 </template>

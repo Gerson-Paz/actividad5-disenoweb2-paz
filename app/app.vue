@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { es } from "@nuxt/ui/locale";
   import { ref, watch } from "vue";
 
   const appConfig = useAppConfig();
@@ -34,7 +35,7 @@
 
 <template>
   <ClientOnly>
-    <UApp :toaster="appConfig.toaster">
+    <UApp :locale="es" :toaster="appConfig.toaster">
       <div class="flex">
         <AppSidebar>
           <template #default>

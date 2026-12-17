@@ -2,7 +2,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { useOllama } from '~/composables/useOllama';
 import { createPinia, setActivePinia } from 'pinia';
 
-describe('useOllama Integration', () => {
+const model = process.env.OLLAMA_TEST_MODEL;
+const host = process.env.OLLAMA_TEST_HOST || 'http://127.0.0.1:11434';
+
+// Las pruebas reales son opcionales y usan un modelo local que ya esté instalado.
+describe.skipIf(!model)('useOllama Integration', () => {
 	beforeEach(() => {
 		setActivePinia(createPinia());
 	});
@@ -10,11 +14,11 @@ describe('useOllama Integration', () => {
 	describe('generate', () => {
 		it('should generate a real response from Ollama API', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434', // Default Ollama host
+				host: host, // Default Ollama host
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud', // Make sure this model is installed
+				model: model!, // Modelo indicado por el usuario
 				prompt: 'What is 1 + 1?',
 			};
 
@@ -22,17 +26,17 @@ describe('useOllama Integration', () => {
 
 			// Verify response structure
 			expect(response).toBeDefined();
-			expect(response.model).toBe('gpt-oss:20b-cloud');
+			expect(response.model).toBe(model!);
 			expect(typeof response.created_at).toBe('string');
 			expect(new Date(response.created_at)).toBeInstanceOf(Date); // Should be a valid date string
 			expect(response.response).toBeDefined();
 			expect(response.done).toBe(true);
 			expect(response.total_duration).toBeGreaterThan(0);
-		}, 30000); // Increased timeout for API call
+		}, 120000); // Increased timeout for API call
 
 		it('should handle errors when model does not exist', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434',
+				host: host,
 			});
 
 			const request = {
@@ -45,11 +49,11 @@ describe('useOllama Integration', () => {
 
 		it('should handle connection errors with invalid host', async () => {
 			const ollama = useOllama({
-				host: 'http://invalid-host:11434',
+				host: 'http://127.0.0.1:1',
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud',
+				model: model!,
 				prompt: 'This should fail',
 			};
 
@@ -60,11 +64,11 @@ describe('useOllama Integration', () => {
 	describe('chat', () => {
 		it('should chat with the Ollama API successfully', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434', // Default Ollama host
+				host: host, // Default Ollama host
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud', // Make sure this model is installed
+				model: model!, // Modelo indicado por el usuario
 				messages: [
 					{
 						role: 'user',
@@ -77,7 +81,7 @@ describe('useOllama Integration', () => {
 
 			// Verify response structure
 			expect(response).toBeDefined();
-			expect(response.model).toBe('gpt-oss:20b-cloud');
+			expect(response.model).toBe(model!);
 			expect(typeof response.created_at).toBe('string');
 			expect(new Date(response.created_at)).toBeInstanceOf(Date);
 			expect(response.message).toBeDefined();
@@ -85,11 +89,11 @@ describe('useOllama Integration', () => {
 			expect(response.message.content).toBeDefined();
 			expect(response.done).toBe(true);
 			expect(response.total_duration).toBeGreaterThan(0);
-		}, 30000); // Increased timeout for API call
+		}, 120000); // Increased timeout for API call
 
 		it('should handle errors when model does not exist for chat', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434',
+				host: host,
 			});
 
 			const request = {
@@ -107,11 +111,11 @@ describe('useOllama Integration', () => {
 
 		it('should handle connection errors with invalid host for chat', async () => {
 			const ollama = useOllama({
-				host: 'http://invalid-host:11434',
+				host: 'http://127.0.0.1:1',
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud',
+				model: model!,
 				messages: [
 					{
 						role: 'user',
@@ -127,11 +131,11 @@ describe('useOllama Integration', () => {
 	describe('streamGenerate', () => {
 		it('should stream generate from Ollama API', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434',
+				host: host,
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud',
+				model: model!,
 				prompt: 'Count from 1 to 3',
 				stream: true as const,
 			};
@@ -143,7 +147,7 @@ describe('useOllama Integration', () => {
 				responses.push(response);
 				// Verify response structure for each chunk
 				expect(response).toBeDefined();
-				expect(response.model).toBe('gpt-oss:20b-cloud');
+				expect(response.model).toBe(model!);
 				expect(typeof response.created_at).toBe('string');
 				expect(new Date(response.created_at)).toBeInstanceOf(Date);
 				expect(response.response).toBeDefined();
@@ -154,11 +158,11 @@ describe('useOllama Integration', () => {
 			expect(responses.length).toBeGreaterThan(0);
 			// Verify the last response is marked as done
 			expect(responses[responses.length - 1].done).toBe(true);
-		}, 30000);
+		}, 120000);
 
 		it('should handle errors when model does not exist for stream generate', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434',
+				host: host,
 			});
 
 			const request = {
@@ -172,11 +176,11 @@ describe('useOllama Integration', () => {
 
 		it('should handle connection errors with invalid host for stream generate', async () => {
 			const ollama = useOllama({
-				host: 'http://invalid-host:11434',
+				host: 'http://127.0.0.1:1',
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud',
+				model: model!,
 				prompt: 'This should fail',
 				stream: true as const,
 			};
@@ -188,11 +192,11 @@ describe('useOllama Integration', () => {
 	describe('streamChat', () => {
 		it('should stream chat from Ollama API', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434',
+				host: host,
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud',
+				model: model!,
 				messages: [{ role: 'user', content: 'Count from 1 to 3' }],
 				stream: true as const,
 			};
@@ -204,7 +208,7 @@ describe('useOllama Integration', () => {
 				responses.push(response);
 				// Verify response structure for each chunk
 				expect(response).toBeDefined();
-				expect(response.model).toBe('gpt-oss:20b-cloud');
+				expect(response.model).toBe(model!);
 				expect(typeof response.created_at).toBe('string');
 				expect(new Date(response.created_at)).toBeInstanceOf(Date);
 				expect(response.message).toBeDefined();
@@ -216,11 +220,11 @@ describe('useOllama Integration', () => {
 			expect(responses.length).toBeGreaterThan(0);
 			// Verify the last response is marked as done
 			expect(responses[responses.length - 1].done).toBe(true);
-		}, 30000);
+		}, 120000);
 
 		it('should handle errors when model does not exist for stream chat', async () => {
 			const ollama = useOllama({
-				host: 'http://localhost:11434',
+				host: host,
 			});
 
 			const request = {
@@ -234,11 +238,11 @@ describe('useOllama Integration', () => {
 
 		it('should handle connection errors with invalid host for stream chat', async () => {
 			const ollama = useOllama({
-				host: 'http://invalid-host:11434',
+				host: 'http://127.0.0.1:1',
 			});
 
 			const request = {
-				model: 'gpt-oss:20b-cloud',
+				model: model!,
 				messages: [{ role: 'user', content: 'This should fail' }],
 				stream: true as const,
 			};

@@ -7,11 +7,11 @@ const emit = defineEmits<{
 
 <template>
 	<BaseConfirmationModal
-		:title="`Delete ${modelName || 'Model'}?`"
-		description="Confirm if you want to permanently delete this model"
+		:title="`¿Eliminar ${modelName || 'modelo'}?`"
+		description="Confirma que quieres eliminar este modelo de forma permanente."
 		:model-name="modelName"
-		confirm-text="DELETE"
-		confirm-icon="i-heroicons-trash"
+		confirm-text="ELIMINAR"
+		confirm-icon="i-lucide-trash-2"
 		confirm-color="error"
 		@confirm="emit('confirm')"
 		@cancel="emit('cancel')" />

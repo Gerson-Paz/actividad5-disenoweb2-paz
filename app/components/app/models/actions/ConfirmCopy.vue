@@ -7,23 +7,23 @@ const emit = defineEmits<{
 }>();
 
 const validateInput = (value: string) => {
-	if (!value) return 'Please enter a name for the new model';
-	if (value === props.modelName) return 'New name must be different from the source model';
-	if (ollama.getModelByName.value(value)) return 'A model with this name already exists';
+	if (!value) return 'Escribe un nombre para el nuevo modelo';
+	if (value === props.modelName) return 'El nombre debe ser distinto al del modelo de origen';
+	if (ollama.getModelByName.value(value)) return 'Ya existe un modelo con este nombre';
 };
 </script>
 
 <template>
 	<BaseConfirmationModal
-		:title="`Copy ${props.modelName || 'Model'}`"
-		description="This will create an exact copy of"
+		:title="`Copiar ${props.modelName || 'modelo'}`"
+		description="Se creará una copia exacta de"
 		:model-name="modelName"
 		show-input
 		:initial-value="modelName ? `${modelName}-copy` : ''"
-		input-placeholder="New model name"
+		input-placeholder="Nombre del nuevo modelo"
 		:validate-input="validateInput"
-		confirm-text="COPY"
-		confirm-icon="i-heroicons-document-duplicate"
+		confirm-text="COPIAR"
+		confirm-icon="i-lucide-files"
 		@confirm="emit('confirm', $event!)"
 		@cancel="emit('cancel')" />
 </template>

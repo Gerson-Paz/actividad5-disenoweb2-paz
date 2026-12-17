@@ -41,7 +41,7 @@ describe('useChatStore', () => {
 				expect(store.messages).toHaveLength(1);
 				expect(store.messages[0]).toEqual({
 					...message,
-					id: expect.any(String),
+					createdAt: expect.any(String), id: expect.any(String),
 				});
 				expect(store.hasMessages).toBe(true);
 			});
@@ -55,7 +55,7 @@ describe('useChatStore', () => {
 				expect(store.messages).toHaveLength(1);
 				expect(store.messages[0]).toEqual({
 					...message,
-					id: expect.any(String),
+					createdAt: expect.any(String), id: expect.any(String),
 				});
 				expect(store.hasMessages).toBe(true);
 			});
@@ -71,8 +71,8 @@ describe('useChatStore', () => {
 				expect(store.messages).toHaveLength(2);
 				expect(store.messages[0].id).not.toBe(store.messages[1].id);
 				expect(store.messages).toEqual([
-					{ ...message1, id: expect.any(String) },
-					{ ...message2, id: expect.any(String) },
+					{ ...message1, createdAt: expect.any(String), id: expect.any(String) },
+					{ ...message2, createdAt: expect.any(String), id: expect.any(String) },
 				]);
 			});
 		});
@@ -152,7 +152,7 @@ describe('useChatStore', () => {
 			expect(newStore.messages).toHaveLength(1);
 			expect(newStore.messages[0]).toEqual({
 				...message,
-				id: expect.any(String),
+				createdAt: expect.any(String), id: expect.any(String),
 			});
 			expect(newStore.selectedModel).toBe('llama2');
 		});

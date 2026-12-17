@@ -19,7 +19,7 @@
 <template>
   <div
     :class="[
-      'flex flex-col h-screen w-full md:border-x md:border-[var(--ui-border)] shadow-sm',
+      'workspace flex flex-col min-w-0 h-dvh w-full md:border-x md:border-[var(--ui-border)] shadow-sm',
       maxWidthMap[settingsStore.currentMaxWidth],
     ]">
     <header class="flex-none">

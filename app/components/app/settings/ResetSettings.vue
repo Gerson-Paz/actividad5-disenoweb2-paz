@@ -22,17 +22,17 @@
         radiusClasses,
       ]">
       <div>
-        <h3 class="font-medium">Reset Settings</h3>
+        <h3 class="font-medium">Restablecer la configuración</h3>
         <p class="text-sm text-[var(--ui-text-muted)]">
-          Reset all settings to their default values
+          Restablece todos los ajustes a sus valores predeterminados
         </p>
       </div>
       <UButton
         color="error"
         variant="ghost"
-        icon="i-heroicons-arrow-path"
+        icon="i-lucide-refresh-cw"
         @click="showResetConfirmation">
-        Reset
+        Restablecer
       </UButton>
     </div>
 

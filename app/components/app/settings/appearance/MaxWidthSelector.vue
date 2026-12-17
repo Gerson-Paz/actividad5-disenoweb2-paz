@@ -26,7 +26,7 @@
 
   const currentLabel = computed(() => {
     const option = settingsStore.currentMaxWidth;
-    return option === "max" ? "Max" : option.toUpperCase();
+    return option === "max" ? "Máx." : option.toUpperCase();
   });
 </script>
 
@@ -37,9 +37,9 @@
       radiusClasses,
     ]">
     <div>
-      <h3 class="font-medium">Max Width</h3>
+      <h3 class="font-medium">Ancho máximo</h3>
       <p class="text-sm text-[var(--ui-text-muted)]">
-        Choose your preferred content width
+        Elige el ancho del contenido
       </p>
     </div>
     <div class="flex flex-col gap-2 min-w-48">
@@ -52,7 +52,7 @@
         class="w-full" />
       <div class="flex justify-between text-xs text-[var(--ui-text-muted)]">
         <span>2XL</span>
-        <span>MAX</span>
+        <span>MÁX.</span>
       </div>
     </div>
   </div>

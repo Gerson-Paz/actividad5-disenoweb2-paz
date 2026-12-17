@@ -1,2 +1,40 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+/* Las superficies usan los tokens del tema activo y sus neutros. */
+.dark[data-neutral="neutral"][data-theme="purple"] {
+  --ui-bg: #100d19;
+  --ui-bg-muted: #1d152b;
+  --ui-bg-elevated: #302145;
+  --ui-border: #483657;
+  --ui-text: #fff;
+}
+[data-theme="purple"] { --chat-primary: #773bcd; --ui-primary: var(--chat-primary); }
+[data-theme="purple"] .chat-action { background-color: var(--chat-primary); color: white; }
+[data-theme="purple"] .chat-action:hover:enabled { background-color: color-mix(in srgb, var(--chat-primary) 90%, white); }
+.dark[data-theme="purple"] {
+  --ui-primary: #a78bfa;
+}
+.workspace { background: var(--ui-bg); }
+.composer, .suggestion, .settings-list > div {
+  background: var(--ui-bg-muted);
+}
+.composer, .suggestion {
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) * 2);
+  padding: .65rem;
+}
+.composer { margin: .6rem; }
+.composer:focus-within { border-color: var(--ui-primary); }
+.suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .85rem 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+.suggestion:hover { background: var(--ui-bg-elevated); }

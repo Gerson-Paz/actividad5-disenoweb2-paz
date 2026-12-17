@@ -7,23 +7,23 @@ const emit = defineEmits<{
 }>();
 
 const validateInput = (value: string) => {
-	if (!value) return 'Please enter a new name for the model';
-	if (value === props.modelName) return 'New name must be different from the current name';
-	if (ollama.getModelByName.value(value)) return 'A model with this name already exists';
+	if (!value) return 'Escribe un nuevo nombre para el modelo';
+	if (value === props.modelName) return 'El nombre debe ser distinto al actual';
+	if (ollama.getModelByName.value(value)) return 'Ya existe un modelo con este nombre';
 };
 </script>
 
 <template>
 	<BaseConfirmationModal
-		:title="`Rename ${props.modelName || 'Model'}`"
-		description="Enter a new name for"
+		:title="`Cambiar el nombre de ${props.modelName || 'modelo'}`"
+		description="Escribe un nuevo nombre para"
 		:model-name="modelName"
 		show-input
 		:initial-value="modelName"
-		input-placeholder="New model name"
+		input-placeholder="Nombre del nuevo modelo"
 		:validate-input="validateInput"
-		confirm-text="RENAME"
-		confirm-icon="i-heroicons-pencil-square"
+		confirm-text="CAMBIAR NOMBRE"
+		confirm-icon="i-lucide-square-pen"
 		@confirm="emit('confirm', $event!)"
 		@cancel="emit('cancel')" />
 </template>

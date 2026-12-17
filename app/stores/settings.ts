@@ -10,7 +10,7 @@ import type {
   RadiusOption,
   MaxWidthOption,
 } from "~/types/settings";
-import { themeColorMap, neutralColorMap } from "~/types/settings";
+import { themeColorMap, neutralColorMap, radiusMap } from "~/types/settings";
 
 export const useSettingsStore = defineStore("settings", () => {
   const colorMode = useColorMode();
@@ -21,7 +21,7 @@ export const useSettingsStore = defineStore("settings", () => {
     sidebarOpen: true,
     colorMode: "dark",
     followSystem: true,
-    theme: "green",
+    theme: "purple",
     neutral: "neutral",
     radius: "md",
     maxWidth: "4xl",
@@ -34,7 +34,7 @@ export const useSettingsStore = defineStore("settings", () => {
   // State
   const settings = useLocalStorage<SettingsState>(
     "app:settings",
-    defaultSettings
+    { ...defaultSettings }
   );
 
   // Computed
@@ -46,7 +46,16 @@ export const useSettingsStore = defineStore("settings", () => {
   const currentNeutral = computed(() => settings.value.neutral);
   const currentRadius = computed(() => settings.value.radius);
   const currentMaxWidth = computed(() => settings.value.maxWidth);
-  const ollamaHost = computed(() => settings.value.ollamaHost);
+  const ollamaHost = computed(() => {
+    const host = settings.value.ollamaHost;
+    const pageHost = typeof window !== "undefined" ? window.location.hostname : "";
+    // Un visitante de la red debe usar Ollama del equipo que sirve la web.
+    if (pageHost && !["localhost", "127.0.0.1", "[::1]"].includes(pageHost)
+        && ["localhost", "127.0.0.1", "[::1]"].includes(host)) {
+      return pageHost;
+    }
+    return host;
+  });
   const ollamaPort = computed(() => settings.value.ollamaPort);
   const airplaneMode = computed(() => settings.value.airplaneMode);
   const customPrimaryColor = computed(() => settings.value.customPrimaryColor);
@@ -79,6 +88,8 @@ export const useSettingsStore = defineStore("settings", () => {
 
     // DOM manipulation only on client-side
     if (typeof document !== "undefined") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.neutral = neutral;
       // For custom colors, override all primary color shades with the custom color
       if (theme === "custom" && settings.value.customPrimaryColor) {
         const shades = [
@@ -251,6 +262,10 @@ export const useSettingsStore = defineStore("settings", () => {
       defaultSettings.followSystem ? "system" : defaultSettings.colorMode;
     updateThemeColors(defaultSettings.theme, defaultSettings.neutral);
   }
+
+  watch(currentRadius, radius => {
+    if (typeof document !== "undefined") document.documentElement.style.setProperty("--ui-radius", radiusMap[radius] + "rem");
+  }, { immediate: true });
 
   // Initialize settings
   function initializeSettings(): void {

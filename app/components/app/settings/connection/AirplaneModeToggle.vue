@@ -10,9 +10,9 @@
       radiusClasses,
     ]">
     <div>
-      <h3 class="font-medium">Airplane Mode</h3>
+      <h3 class="font-medium">Modo avión</h3>
       <p class="text-sm text-[var(--ui-text-muted)]">
-        Hide cloud models when offline
+        Oculta los modelos en la nube cuando estés sin conexión
       </p>
     </div>
     <USwitch

@@ -29,17 +29,17 @@ const tooltipUI = {
 const navItems = [
 	{
 		to: '/',
-		icon: 'i-heroicons-chat-bubble-left-right',
+		icon: 'i-lucide-messages-square',
 		label: 'Chat',
 	},
 	{
 		to: '/models',
-		icon: 'i-heroicons-circle-stack',
-		label: 'Models',
+		icon: 'i-lucide-database',
+		label: 'Modelos',
 	},
 	{
 		to: '/modelfile',
-		icon: 'i-heroicons-document-text',
+		icon: 'i-lucide-file-text',
 		label: 'Modelfile',
 	},
 ];
@@ -55,7 +55,7 @@ const navItems = [
 				:content="tooltipContent"
 				:ui="tooltipUI">
 				<UButton
-					:to="item.to"
+					variant="ghost" :aria-label="item.label" :to="item.to"
 					:class="['h-10 flex w-full justify-center', radiusClasses]">
 					<UIcon
 						:name="item.icon"
@@ -65,7 +65,7 @@ const navItems = [
 		</template>
 		<template v-else>
 			<UButton
-				:to="item.to"
+				variant="ghost" :aria-label="item.label" :to="item.to"
 				:class="['h-10 flex w-full justify-center', radiusClasses]">
 				<UIcon
 					:name="item.icon"

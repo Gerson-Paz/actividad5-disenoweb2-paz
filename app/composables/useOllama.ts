@@ -27,9 +27,11 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
   const settingsStore = useSettingsStore();
 
   // Initialize Ollama client
-  const client = new Ollama({
+  const getClient = (signal?: AbortSignal) => new Ollama({
     host: `http://${settingsStore.ollamaHost}:${settingsStore.ollamaPort}`,
     ...config,
+    // El SDK forma POST /api/chat y decodifica el flujo JSON por líneas.
+    fetch: (url, init) => globalThis.fetch(url, { ...init, signal: signal ?? init?.signal }),
   });
 
   // State management
@@ -65,15 +67,28 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     throw error;
   };
 
+  // /api/show también identifica alias locales que en realidad delegan en la nube.
+  const verified = new Set<string>();
+  async function verifyLocalModel(model: string, signal: AbortSignal) {
+    const entry = models.value.find(m => m.name === model);
+    if (!entry) throw new Error("El modelo ya no está disponible.");
+    const key = JSON.stringify([settingsStore.ollamaHost, settingsStore.ollamaPort, model, entry.digest]);
+    if (verified.has(key)) return;
+    const info = await getClient(signal).show({ model });
+    if (!info || "remote_host" in info || "remote_model" in info)
+      throw new Error("Selecciona un modelo instalado para ejecución local.");
+    verified.add(key);
+  }
+
   // API actions
   async function fetchModels(): Promise<void> {
     state.value.isLoading = true;
     state.value.error = null;
 
     try {
-      const response = await client.list();
+      const response = await getClient().list();
       if (!response?.models) {
-        throw new Error("No models returned from API");
+        throw new Error("La API no devolvió modelos");
       }
 
       state.value.models = response.models.map(
@@ -83,7 +98,7 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
         })
       );
     } catch (err) {
-      handleError("Failed to fetch models", err);
+      handleError("No se pudieron obtener los modelos", err);
     } finally {
       state.value.isLoading = false;
     }
@@ -94,9 +109,9 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     state.value.error = null;
 
     try {
-      const response = await client.show({ model: name });
+      const response = await getClient().show({ model: name });
       if (!response) {
-        throw new Error("No model details returned from API");
+        throw new Error("La API no devolvió los detalles del modelo");
       }
 
       const details: OllamaModelDetails = {
@@ -115,7 +130,7 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
 
       return details;
     } catch (err) {
-      return handleError(`Failed to fetch details for model ${name}`, err);
+      return handleError(`No se pudieron obtener los detalles del modelo ${name}`, err);
     } finally {
       state.value.isLoading = false;
     }
@@ -126,10 +141,10 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     state.value.error = null;
 
     try {
-      await client.copy({ source, destination });
+      await getClient().copy({ source, destination });
       await fetchModels();
     } catch (err) {
-      handleError(`Failed to copy model from ${source} to ${destination}`, err);
+      handleError(`No se pudo copiar el modelo ${source} a ${destination}`, err);
     } finally {
       state.value.isLoading = false;
     }
@@ -140,10 +155,10 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     state.value.error = null;
 
     try {
-      await client.delete({ model: name });
+      await getClient().delete({ model: name });
       await fetchModels();
     } catch (err) {
-      handleError(`Failed to delete model ${name}`, err);
+      handleError(`No se pudo eliminar el modelo ${name}`, err);
     } finally {
       state.value.isLoading = false;
     }
@@ -156,15 +171,15 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     state.value.error = null;
 
     try {
-      const response = await client.generate(request);
+      const response = await getClient().generate(request);
       if (!response) {
-        throw new Error("No response returned from API");
+        throw new Error("La API no devolvió una respuesta");
       }
 
       return response;
     } catch (err) {
       return handleError(
-        `Failed to generate response with model ${request.model}`,
+        `No se pudo generar una respuesta con el modelo ${request.model}`,
         err
       );
     } finally {
@@ -179,15 +194,15 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     state.value.error = null;
 
     try {
-      const stream = await client.generate(request);
+      const stream = await getClient().generate(request);
       if (!stream) {
-        throw new Error("No stream returned from API");
+        throw new Error("La API no devolvió un flujo de datos");
       }
 
       return stream;
     } catch (err) {
       return handleError(
-        `Failed to generate streaming response with model ${request.model}`,
+        `No se pudo generar una respuesta en tiempo real con el modelo ${request.model}`,
         err
       );
     } finally {
@@ -202,35 +217,35 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     state.value.error = null;
 
     try {
-      const response = await client.chat(request);
+      const response = await getClient().chat(request);
       if (!response) {
-        throw new Error("No response returned from API");
+        throw new Error("La API no devolvió una respuesta");
       }
 
       return response;
     } catch (err) {
-      return handleError(`Failed to chat with model ${request.model}`, err);
+      return handleError(`No se pudo conversar con el modelo ${request.model}`, err);
     } finally {
       state.value.isLoading = false;
     }
   }
 
   async function streamChat(
-    request: ChatRequest & { stream: true }
+    request: ChatRequest & { stream: true }, signal?: AbortSignal
   ): Promise<AsyncIterable<ChatResponse>> {
     state.value.isLoading = true;
     state.value.error = null;
 
     try {
-      const stream = await client.chat(request);
+      const stream = await getClient(signal).chat(request);
       if (!stream) {
-        throw new Error("No stream returned from API");
+        throw new Error("La API no devolvió un flujo de datos");
       }
 
       return stream;
     } catch (err) {
       return handleError(
-        `Failed to chat stream with model ${request.model}`,
+        `No se pudo recibir la conversación en tiempo real con el modelo ${request.model}`,
         err
       );
     } finally {
@@ -257,5 +272,6 @@ export const useOllama = (config: Partial<OllamaConfig> = {}) => {
     streamGenerate,
     chat,
     streamChat,
+    verifyLocalModel,
   };
 };

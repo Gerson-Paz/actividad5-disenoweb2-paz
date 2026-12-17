@@ -56,16 +56,16 @@
           :color="activePanel === 'info' ? 'primary' : 'neutral'"
           @click="togglePanel('info')">
           <UIcon
-            name="i-heroicons-information-circle"
+            name="i-lucide-info"
             class="w-5 h-5" />
-          <span class="hidden md:inline">INFO</span>
+          <span class="hidden md:inline">INFORMACIÓN</span>
         </UButton>
         <UButton
           variant="ghost"
           :color="activePanel === 'modelfile' ? 'primary' : 'neutral'"
           @click="togglePanel('modelfile')">
           <UIcon
-            name="i-heroicons-document"
+            name="i-lucide-file"
             class="w-5 h-5" />
           <span class="hidden md:inline">MODELFILE</span>
         </UButton>
@@ -78,27 +78,27 @@
           variant="ghost"
           @click="openRenameModal">
           <UIcon
-            name="i-heroicons-pencil-square"
+            name="i-lucide-square-pen"
             class="w-5 h-5" />
-          <span class="hidden md:inline">RENAME</span>
+          <span class="hidden md:inline">CAMBIAR NOMBRE</span>
         </UButton>
         <!-- COPY MODAL -->
         <UButton
           variant="ghost"
           @click="openCopyModal">
           <UIcon
-            name="i-heroicons-document-duplicate"
+            name="i-lucide-files"
             class="w-5 h-5" />
-          <span class="hidden md:inline">COPY</span>
+          <span class="hidden md:inline">COPIAR</span>
         </UButton>
         <!-- DELETE MODAL -->
         <UButton
           variant="ghost"
           @click="openDeleteModal">
           <UIcon
-            name="i-heroicons-trash"
+            name="i-lucide-trash-2"
             class="w-5 h-5" />
-          <span class="hidden md:inline">DELETE</span>
+          <span class="hidden md:inline">ELIMINAR</span>
         </UButton>
       </div>
     </div>

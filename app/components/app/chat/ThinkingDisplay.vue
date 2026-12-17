@@ -29,7 +29,7 @@
           <UIcon
             name="i-lucide-brain"
             class="h-4 w-4" />
-          <span>Thinking Process</span>
+          <span>Proceso de razonamiento</span>
         </div>
       </UButton>
 

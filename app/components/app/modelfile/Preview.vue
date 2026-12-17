@@ -49,9 +49,9 @@ const copyToClipboard = async () => {
 		await navigator.clipboard.writeText(modelfileContent.value);
 		isCopied.value = true;
 		toast.add({
-			title: 'Copied to clipboard',
-			description: 'Modelfile content has been copied',
-			icon: 'i-heroicons-clipboard-document-check',
+			title: 'Copiado al portapapeles',
+			description: 'Se copió el contenido del Modelfile',
+			icon: 'i-lucide-clipboard-check',
 			color: 'primary',
 		});
 		setTimeout(() => {
@@ -59,9 +59,9 @@ const copyToClipboard = async () => {
 		}, 2000);
 	} catch {
 		toast.add({
-			title: 'Failed to copy',
-			description: 'Could not copy to clipboard',
-			icon: 'i-heroicons-exclamation-triangle',
+			title: 'Error al copiar',
+			description: 'No se pudo copiar el contenido al portapapeles',
+			icon: 'i-lucide-triangle-alert',
 			color: 'error',
 		});
 	}
@@ -74,7 +74,7 @@ const copyToClipboard = async () => {
 			class="bg-[var(--ui-bg-muted)] border border-[var(--ui-border)]"
 			:class="radiusClasses">
 			<pre class="text-sm p-2 whitespace-pre-wrap break-words font-mono min-h-[40px]">{{
-				modelfileContent || '# No content yet. Add instructions above.'
+				modelfileContent || '# Aún no hay contenido. Agrega instrucciones arriba.'
 			}}</pre>
 		</UiScrollArea>
 		<UButton
@@ -83,7 +83,7 @@ const copyToClipboard = async () => {
 			color="primary"
 			variant="solid"
 			square
-			:icon="isCopied ? 'i-heroicons-check' : 'i-heroicons-clipboard'"
+			:icon="isCopied ? 'i-lucide-check' : 'i-lucide-clipboard'"
 			class="absolute bottom-2 right-3 z-10 rounded-full opacity-80"
 			@click="copyToClipboard" />
 	</div>

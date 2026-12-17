@@ -107,7 +107,7 @@ describe('useOllama', () => {
 				prompt: 'Test prompt',
 			};
 
-			await expect(ollama.generate(request)).rejects.toThrow('Failed to generate response with model llama2');
+			await expect(ollama.generate(request)).rejects.toThrow('No se pudo generar una respuesta con el modelo llama2');
 			expect(mockGenerate).toHaveBeenCalledWith(request);
 			expect(mockGenerate).toHaveBeenCalledTimes(1);
 		});
@@ -160,7 +160,7 @@ describe('useOllama', () => {
 			try {
 				await ollama.generate(request);
 			} catch {
-				expect(ollama.error.value).toContain('Failed to generate response with model llama2');
+				expect(ollama.error.value).toContain('No se pudo generar una respuesta con el modelo llama2');
 			}
 		});
 	});
@@ -238,7 +238,7 @@ describe('useOllama', () => {
 				],
 			};
 
-			await expect(ollama.chat(request)).rejects.toThrow('Failed to chat with model llama2');
+			await expect(ollama.chat(request)).rejects.toThrow('No se pudo conversar con el modelo llama2');
 			expect(mockChat).toHaveBeenCalledWith(request);
 			expect(mockChat).toHaveBeenCalledTimes(1);
 		});
@@ -302,7 +302,7 @@ describe('useOllama', () => {
 			try {
 				await ollama.chat(request);
 			} catch {
-				expect(ollama.error.value).toContain('Failed to chat with model llama2');
+				expect(ollama.error.value).toContain('No se pudo conversar con el modelo llama2');
 			}
 		});
 	});
@@ -373,7 +373,7 @@ describe('useOllama', () => {
 			};
 
 			await expect(ollama.streamGenerate(request)).rejects.toThrow(
-				'Failed to generate streaming response with model llama2'
+				'No se pudo generar una respuesta en tiempo real con el modelo llama2'
 			);
 			expect(mockGenerate).toHaveBeenCalledWith(request);
 		});
@@ -389,7 +389,7 @@ describe('useOllama', () => {
 			};
 
 			await expect(ollama.streamGenerate(request)).rejects.toThrow(
-				'Failed to generate streaming response with model llama2'
+				'No se pudo generar una respuesta en tiempo real con el modelo llama2'
 			);
 			expect(mockGenerate).toHaveBeenCalledWith(request);
 		});
@@ -481,7 +481,7 @@ describe('useOllama', () => {
 				stream: true as const,
 			};
 
-			await expect(ollama.streamChat(request)).rejects.toThrow('Failed to chat stream with model llama2');
+			await expect(ollama.streamChat(request)).rejects.toThrow('No se pudo recibir la conversación en tiempo real con el modelo llama2');
 			expect(mockChat).toHaveBeenCalledWith(request);
 		});
 
@@ -495,7 +495,7 @@ describe('useOllama', () => {
 				stream: true as const,
 			};
 
-			await expect(ollama.streamChat(request)).rejects.toThrow('Failed to chat stream with model llama2');
+			await expect(ollama.streamChat(request)).rejects.toThrow('No se pudo recibir la conversación en tiempo real con el modelo llama2');
 			expect(mockChat).toHaveBeenCalledWith(request);
 		});
 
@@ -543,7 +543,7 @@ describe('useOllama', () => {
 			const ollama = useOllama();
 			mockList.mockResolvedValueOnce(null);
 
-			await expect(ollama.fetchModels()).rejects.toThrow('Failed to fetch models');
+			await expect(ollama.fetchModels()).rejects.toThrow('No se pudieron obtener los modelos');
 			expect(mockList).toHaveBeenCalledTimes(1);
 		});
 
@@ -551,7 +551,7 @@ describe('useOllama', () => {
 			const ollama = useOllama();
 			mockList.mockRejectedValueOnce(new Error('API Error'));
 
-			await expect(ollama.fetchModels()).rejects.toThrow('Failed to fetch models');
+			await expect(ollama.fetchModels()).rejects.toThrow('No se pudieron obtener los modelos');
 			expect(mockList).toHaveBeenCalledTimes(1);
 		});
 
@@ -601,7 +601,7 @@ describe('useOllama', () => {
 			const ollama = useOllama();
 			mockShow.mockResolvedValueOnce(null);
 
-			await expect(ollama.showModel('model1')).rejects.toThrow('Failed to fetch details for model model1');
+			await expect(ollama.showModel('model1')).rejects.toThrow('No se pudieron obtener los detalles del modelo model1');
 			expect(mockShow).toHaveBeenCalledWith({ model: 'model1' });
 		});
 
@@ -609,7 +609,7 @@ describe('useOllama', () => {
 			const ollama = useOllama();
 			mockShow.mockRejectedValueOnce(new Error('API Error'));
 
-			await expect(ollama.showModel('model1')).rejects.toThrow('Failed to fetch details for model model1');
+			await expect(ollama.showModel('model1')).rejects.toThrow('No se pudieron obtener los detalles del modelo model1');
 			expect(mockShow).toHaveBeenCalledWith({ model: 'model1' });
 		});
 	});
@@ -631,7 +631,7 @@ describe('useOllama', () => {
 			mockCopy.mockRejectedValueOnce(new Error('API Error'));
 
 			await expect(ollama.copyModel('source', 'destination')).rejects.toThrow(
-				'Failed to copy model from source to destination'
+				'No se pudo copiar el modelo source a destination'
 			);
 			expect(mockCopy).toHaveBeenCalledWith({ source: 'source', destination: 'destination' });
 		});
@@ -653,7 +653,7 @@ describe('useOllama', () => {
 			const ollama = useOllama();
 			mockDelete.mockRejectedValueOnce(new Error('API Error'));
 
-			await expect(ollama.deleteModel('model1')).rejects.toThrow('Failed to delete model model1');
+			await expect(ollama.deleteModel('model1')).rejects.toThrow('No se pudo eliminar el modelo model1');
 			expect(mockDelete).toHaveBeenCalledWith({ model: 'model1' });
 		});
 	});

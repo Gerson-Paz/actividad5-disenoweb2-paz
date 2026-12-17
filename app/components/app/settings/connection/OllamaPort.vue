@@ -41,8 +41,8 @@ const revertChanges = () => {
 			radiusClasses,
 		]">
 		<div>
-			<h3 class="font-medium">Ollama Port</h3>
-			<p class="text-sm text-[var(--ui-text-muted)]">Set your Ollama port number (default: 11434)</p>
+			<h3 class="font-medium">Puerto de Ollama</h3>
+			<p class="text-sm text-[var(--ui-text-muted)]">Indica el puerto de Ollama (predeterminado: 11434)</p>
 		</div>
 		<div class="flex items-center gap-2">
 			<UInput
@@ -56,14 +56,14 @@ const revertChanges = () => {
 			<UButton
 				color="neutral"
 				variant="ghost"
-				icon="i-heroicons-arrow-path"
+				icon="i-lucide-refresh-cw"
 				size="sm"
 				:disabled="!isDirty"
 				@click="revertChanges" />
 			<UButton
 				color="primary"
 				variant="solid"
-				icon="i-heroicons-check"
+				icon="i-lucide-check"
 				size="sm"
 				:disabled="!isDirty"
 				@click="applyChanges" />

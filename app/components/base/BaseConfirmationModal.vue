@@ -19,8 +19,8 @@ const props = withDefaults(defineProps<Props>(), {
 	inputPlaceholder: '',
 	initialValue: '',
 	validateInput: () => undefined,
-	confirmText: 'CONFIRM',
-	confirmIcon: 'i-heroicons-check',
+	confirmText: 'CONFIRMAR',
+	confirmIcon: 'i-lucide-check',
 	confirmColor: 'primary',
 });
 
@@ -96,9 +96,9 @@ onUnmounted(() => {
 						variant="ghost"
 						@click="handleCancel">
 						<UIcon
-							name="i-heroicons-x-mark"
+							name="i-lucide-x"
 							class="w-5 h-5" />
-						<span>CANCEL</span>
+						<span>CANCELAR</span>
 					</UButton>
 					<UButton
 						:color="confirmColor"

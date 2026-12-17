@@ -25,7 +25,7 @@ export function useModelActions() {
     toast.add({
       title,
       description,
-      icon: "i-heroicons-check-circle",
+      icon: "i-lucide-circle-check",
       color: "primary",
     });
   };
@@ -40,7 +40,7 @@ export function useModelActions() {
     toast.add({
       title: "Error",
       description: error.message || fallbackMessage,
-      icon: "i-heroicons-exclamation-triangle",
+      icon: "i-lucide-triangle-alert",
       color: "error",
     });
 
@@ -55,13 +55,13 @@ export function useModelActions() {
     try {
       await ollama.copyModel(modelName, newName);
       handleSuccess(
-        "Model copied",
-        `Successfully copied ${modelName} to ${newName}`,
+        "Modelo copiado",
+        `Se copió ${modelName} a ${newName}`,
         options
       );
     } catch (err) {
       const error = err as OllamaError;
-      handleError(error, `Failed to copy ${modelName}`, options);
+      handleError(error, `No se pudo copiar ${modelName}`, options);
       throw error;
     }
   };
@@ -73,13 +73,13 @@ export function useModelActions() {
     try {
       await ollama.deleteModel(modelName);
       handleSuccess(
-        "Model deleted",
-        `Successfully deleted ${modelName}`,
+        "Modelo eliminado",
+        `Se eliminó ${modelName}`,
         options
       );
     } catch (err) {
       const error = err as OllamaError;
-      handleError(error, `Failed to delete ${modelName}`, options);
+      handleError(error, `No se pudo eliminar ${modelName}`, options);
       throw error;
     }
   };
@@ -92,9 +92,9 @@ export function useModelActions() {
     // Prevent renaming if the normalized names would be the same
     if (normalizeModelName(oldName) === normalizeModelName(newName)) {
       const error = new Error(
-        "Cannot rename: source and destination would resolve to the same model name"
+        "El nombre de origen y el de destino corresponden al mismo modelo"
       ) as OllamaError;
-      handleError(error, `Failed to rename ${oldName}`, options);
+      handleError(error, `No se pudo cambiar el nombre de ${oldName}`, options);
       throw error;
     }
 
@@ -103,8 +103,8 @@ export function useModelActions() {
       try {
         await deleteModel(oldName, { silent: true });
         handleSuccess(
-          "Model renamed",
-          `Successfully renamed ${oldName} to ${newName}`,
+          "Nombre del modelo actualizado",
+          `Se cambió el nombre de ${oldName} a ${newName}`,
           options
         );
       } catch (deleteError) {
@@ -115,12 +115,12 @@ export function useModelActions() {
           // Ignore cleanup errors
         }
         const error = deleteError as OllamaError;
-        handleError(error, `Failed to rename ${oldName}`, options);
+        handleError(error, `No se pudo cambiar el nombre de ${oldName}`, options);
         throw error;
       }
     } catch (err) {
       const error = err as OllamaError;
-      handleError(error, `Failed to rename ${oldName}`, options);
+      handleError(error, `No se pudo cambiar el nombre de ${oldName}`, options);
       throw error;
     }
   };
