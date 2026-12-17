@@ -3,14 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "nuxt generate && node scripts/publicar-dist.mjs",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
     "test": "vitest run",
     "test:watch": "vitest watch",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "server": "node scripts/ollama-server.mjs",
+    "build:nuxt": "nuxt build",
+    "test:unit": "vitest run test/stores test/composables"
   },
   "dependencies": {
     "@nuxt/ui": "^4.0.0",

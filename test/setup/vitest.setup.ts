@@ -1,3 +1,4 @@
+import { Storage } from "happy-dom";
 import { config } from '@vue/test-utils';
 import { vi } from 'vitest';
 
@@ -23,3 +24,6 @@ Object.defineProperty(window, 'matchMedia', {
 		dispatchEvent: vi.fn(),
 	})),
 });
+
+// almacenamiento local para las pruebas
+vi.stubGlobal('localStorage', new Storage());

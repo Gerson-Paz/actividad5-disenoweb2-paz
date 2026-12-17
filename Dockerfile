@@ -13,7 +13,7 @@ RUN npm install
 COPY . .
 
 # Build the application
-RUN npm run build
+RUN npm run build:nuxt
 
 # Production stage
 FROM node:24-alpine
