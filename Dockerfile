@@ -1,5 +1,5 @@
 # Build stage
-FROM node:24-alpine as builder
+FROM node:25-alpine as builder
 
 WORKDIR /app
 
@@ -16,7 +16,7 @@ COPY . .
 RUN npm run build:nuxt
 
 # Production stage
-FROM node:24-alpine
+FROM node:25-alpine
 
 WORKDIR /app
 
